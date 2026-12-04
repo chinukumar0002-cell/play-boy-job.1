@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Play Boy Job</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:Arial,sans-serif;
+  background:#090909;
+  color:white;
+}
+
+.container{
+  max-width:430px;
+  min-height:100vh;
+  margin:auto;
+  background:#111;
+  text-align:center;
+  padding-bottom:30px;
+}
+
+header{
+  background:#191919;
+  padding:20px;
+  color:#ffc83d;
+  font-size:23px;
+  font-weight:bold;
+}
+
+.hero{
+  padding:30px 20px;
+  background:linear-gradient(140deg,#242424,#080808);
+}
+
+.hero h1{
+  color:#ffc83d;
+  font-size:30px;
+  margin-bottom:10px;
+}
+
+/* ROUND PROFILE IMAGE */
+
+.profile{
+  width:155px;
+  height:155px;
+  border-radius:50%;
+  border:4px solid #ffc83d;
+  margin:20px auto;
+  overflow:hidden;
+  background:#292929;
+  box-shadow:0 0 20px #ffc83d55;
+}
+
+.profile img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.upload{
+  display:inline-block;
+  background:#ffc83d;
+  color:black;
+  padding:10px 18px;
+  border-radius:7px;
+  font-weight:bold;
+  font-size:14px;
+  cursor:pointer;
+}
+
+.upload input{
+  display:none;
+}
+
+.hero p{
+  color:#ccc;
+  margin:15px 0;
+  line-height:1.6;
+}
+
+.btn{
+  display:block;
+  background:#229ED9;
+  color:white;
+  text-decoration:none;
+  padding:15px;
+  border-radius:9px;
+  font-weight:bold;
+  margin:20px auto;
+  max-width:270px;
+  box-shadow:0 4px 15px #229ed955;
+}
+
+section{
+  padding:25px 18px;
+}
+
+.heading{
+  color:#ffc83d;
+  font-size:23px;
+  margin-bottom:18px;
+}
+
+.card{
+  background:#202020;
+  border:1px solid #393939;
+  border-radius:12px;
+  padding:18px;
+  margin-bottom:13px;
+  text-align:left;
+}
+
+.card h3{
+  color:#ffc83d;
+  margin-bottom:8px;
+}
+
+.card p{
+  color:#ccc;
+  font-size:14px;
+  line-height:1.6;
+}
+
+.join{
+  background:#1b1b1b;
+  padding:28px 18px;
+}
+
+footer{
+  background:#080808;
+  color:#888;
+  padding:20px;
+  font-size:12px;
+  line-height:1.7;
+}
+
+@media(max-width:350px){
+  .hero h1{font-size:25px;}
+  .profile{width:130px;height:130px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+  PLAY BOY JOB
+</header>
+
+<div class="hero">
+
+  <h1>PLAY BOY JOB</h1>
+
+  <p>JOB UPDATES & OPPORTUNITIES</p>
+
+  <!-- ROUND IMAGE -->
+  <div class="profile">
+    <img id="profilePic"
+    src="https://placehold.co/300x300/292929/ffc83d?text=YOUR+PHOTO"
+    alt="Profile Photo">
+  </div>
+
+  <!-- IMAGE UPLOAD BUTTON -->
+  <label class="upload">
+    Upload Your Image
+    <input type="file" accept="image/*"
+    onchange="changeImage(event)">
+  </label>
+
+  <p>
+    Welcome to Play Boy Job Updates.
+    Get information about general job
+    opportunities and career updates.
+  </p>
+
+  <a href="#jobs" class="btn">
+    Explore Job Updates
+  </a>
+
+</div>
+
+<section id="jobs">
+
+  <h2 class="heading">JOB INFORMATION</h2>
+
+  <div class="card">
+    <h3>💼 Job Opportunities</h3>
+    <p>General job vacancy information and updates.</p>
+  </div>
+
+  <div class="card">
+    <h3>📢 Latest Updates</h3>
+    <p>Get updates about new opportunities.</p>
+  </div>
+
+  <div class="card">
+    <h3>📋 Application Information</h3>
+    <p>Check eligibility, requirements and official application details.</p>
+  </div>
+
+</section>
+
+<section class="join">
+
+  <h2 class="heading">JOIN OUR TELEGRAM</h2>
+
+  <p style="color:#ccc">
+    Join our Telegram channel for job updates.
+  </p>
+
+  <a class="btn"
+  href="https://t.me/YOUR_CHANNEL"
+  target="_blank"
+  rel="noopener noreferrer">
+    ✈ JOIN TELEGRAM CHANNEL
+  </a>
+
+</section>
+
+<footer>
+  © 2026 Play Boy Job
+
+  <p>
+    General employment information only.
+    Verify every vacancy through its official source.
+    Never pay money to an unverified recruiter.
+  </p>
+</footer>
+
+</div>
+
+<script>
+function changeImage(event){
+
+  const file = event.target.files[0];
+
+  if(file && file.type.startsWith("image/")){
+
+    const reader = new FileReader();
+
+    reader.onload = function(e){
+      document.getElementById("profilePic").src =
+      e.target.result;
+    };
+
+    reader.readAsDataURL(file);
+  }
+}
+</script>
+
+</body>
+</html>
